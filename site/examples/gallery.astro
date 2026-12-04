@@ -16,7 +16,18 @@ import './_shared.css'
 
 <script>
   import { horizontalScroll } from '@samline/horizontal-scroll'
+  import { preview } from '../../shared/lib/preview'
+  import { crossSection } from './_cross'
 
-  const stage = document.querySelector<HTMLElement>('[data-preview="gallery"]')!
-  horizontalScroll(stage.querySelector('section')!, { root: stage })
+  preview(
+    'gallery',
+    stage => {
+      const page = stage.querySelector<HTMLElement>('[data-preview="gallery"]')!
+      return horizontalScroll(page.querySelector('section')!, { root: page })
+    },
+    {
+      Halfway: stage => crossSection(stage, 0.5),
+      'Last card': stage => crossSection(stage, 1),
+    }
+  )
 </script>

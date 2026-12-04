@@ -26,26 +26,38 @@ import './_shared.css'
 
 <script>
   import { horizontalScroll } from '@samline/horizontal-scroll'
+  import { preview } from '../../shared/lib/preview'
+  import { crossSection } from './_cross'
 
-  const stage = document.querySelector<HTMLElement>('[data-preview="responsive"]')!
-  const section = stage.querySelector('section')!
-  const output = document.querySelector<HTMLOutputElement>('[data-preview="responsive"] ~ .note output')!
-  horizontalScroll(section, { root: stage })
-  const hint = output.parentElement!.querySelector<HTMLElement>('[data-hint]')!
-  const show = () => {
-    const state = section.getAttribute('data-horizontal-scroll-state') ?? ''
-    output.value = state
-    // Tell the visitor how to see the other behavior from where they are.
-    hint.textContent =
-      state === 'active'
-        ? 'Narrow the window, or turn on reduced motion, to get the swipeable carousel.'
-        : 'Swipe the cards sideways. On a wide screen without reduced motion, scrolling moves them.'
-  }
-  show()
-  new MutationObserver(show).observe(section, {
-    attributes: true,
-    attributeFilter: ['data-horizontal-scroll-state'],
-  })
+  preview(
+    'responsive',
+    stage => {
+      const page = stage.querySelector<HTMLElement>('[data-preview="responsive"]')!
+      const section = page.querySelector('section')!
+      const output = stage.querySelector<HTMLOutputElement>('[data-state]')!
+      const hint = stage.querySelector<HTMLElement>('[data-hint]')!
+      const controller = horizontalScroll(section, { root: page })
+      const show = () => {
+        const state = section.getAttribute('data-horizontal-scroll-state') ?? ''
+        output.value = state
+        // Tell the visitor how to see the other behavior from where they are.
+        hint.textContent =
+          state === 'active'
+            ? 'Narrow the window, or turn on reduced motion, to get the swipeable carousel.'
+            : 'Swipe the cards sideways. On a wide screen without reduced motion, scrolling moves them.'
+      }
+      show()
+      const observer = new MutationObserver(show)
+      observer.observe(section, {
+        attributes: true,
+        attributeFilter: ['data-horizontal-scroll-state'],
+      })
+      return [controller, () => observer.disconnect()]
+    },
+    {
+      Halfway: stage => crossSection(stage, 0.5),
+    }
+  )
 </script>
 
 <style>
