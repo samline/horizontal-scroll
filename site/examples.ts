@@ -16,7 +16,7 @@ export default [
     tab: 'Pinned gallery',
     title: 'Scroll down, move sideways',
     description:
-      'The section pins to the top while its row of cards crosses the screen, then the page carries on. Tab through the cards: the page follows the focus.',
+      'Scroll the box down, or Tab through the cards. The section pins to the top while its row of cards crosses the screen, then the page carries on, and the page follows the focus.',
     files: {
       html: `<p class="spacer">Scroll down</p>
 <section data-horizontal-scroll aria-label="Gallery">
@@ -42,7 +42,7 @@ autoHorizontalScroll()`,
     tab: 'Progress bar',
     title: 'Under a fixed header, with progress',
     description:
-      'top keeps the pinned row below a 64px header, speed crosses it in less scrolling, and the --horizontal-scroll-progress variable drives a bar in CSS.',
+      'Scroll down: the timeline pins under the header and a bar fills. top keeps the pinned row below a 64px header, speed crosses it in less scrolling, and the --horizontal-scroll-progress variable drives a bar in CSS.',
     files: {
       html: `<header class="bar-header">Timeline<span class="progress"></span></header>
 <p class="spacer">Scroll down</p>
@@ -81,7 +81,7 @@ autoHorizontalScroll({
     tab: 'Wide screens only',
     title: 'A swipeable carousel on phones',
     description:
-      'With data-horizontal-scroll-media the effect only runs on wide screens. Elsewhere, and with reduced motion, your CSS takes over: here a snapping carousel.',
+      'Scroll down on a wide screen, or swipe the cards on a phone. With data-horizontal-scroll-media the effect only runs on wide screens. Elsewhere, and with reduced motion, your CSS takes over: here a snapping carousel.',
     files: {
       html: `<p class="spacer">Scroll down</p>
 <section data-horizontal-scroll data-horizontal-scroll-media="(min-width: 48rem)" aria-label="Products">
