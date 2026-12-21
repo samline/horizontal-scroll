@@ -1,6 +1,6 @@
 {
   "name": "@samline/horizontal-scroll",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Pin a section and move its content sideways as the page scrolls down, with keyboard focus, a no-JavaScript fallback, media queries and reduced motion, for vanilla JavaScript, any framework and plain HTML.",
   "keywords": [
     "horizontal-scroll",
@@ -101,7 +101,7 @@
   },
   "devDependencies": {
     "@playwright/test": "1.65.2",
-    "@samline/internal": "^1.1.0",
+    "@samline/internal": "^1.1.1",
     "@types/node": "^24.13.5",
     "@vitest/coverage-v8": "^5.0.1",
     "axe-core": "^4.14.0",

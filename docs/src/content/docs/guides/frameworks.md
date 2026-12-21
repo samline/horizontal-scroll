@@ -126,7 +126,7 @@ add_action('wp_enqueue_scripts', function () {
     'samline-horizontal-scroll',
     get_theme_file_uri('assets/horizontal-scroll.global.js'),
     [],
-    '1.0.1',
+    '1.0.2',
     ['strategy' => 'defer', 'in_footer' => true]
   );
 });
